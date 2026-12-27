@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadi Wedding Planner — Aapki Shadi, Hamari Zimmedari</title>
+<meta name="description" content="Shadi Wedding Planner — mehndi, baraat, walima ki mukammal planning. Package khud banayein, mehmanon ke hisab se estimate dekhein, WhatsApp par booking karein. Sample website.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--maroon:#5c0e1e;--deep:#38081a;--gold:#d4a437;--gold-l:#f2d492;--cream:#fdf6ec;--rose:#a4133c}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;background:var(--cream);color:#40222a;overflow-x:hidden}
+h1,h2,h3{font-family:"Playfair Display","Didot",Georgia,serif}
+a{color:inherit;text-decoration:none}
+.sample{background:var(--gold);color:#4a3200;text-align:center;font-weight:700;font-size:.82rem;padding:.5rem 1rem;letter-spacing:.05em}
+header{position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:.8rem 5vw;background:rgba(56,8,26,.95);backdrop-filter:blur(8px);color:#fff;border-bottom:2px solid var(--gold)}
+.logo{font-family:Georgia,serif;font-size:1.5rem}
+.logo span{color:var(--gold-l);font-style:italic}
+nav{display:flex;gap:1.6rem;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--gold-l)}
+.head-btn{background:linear-gradient(120deg,var(--gold),#b8860b);color:#3a2700;padding:.65rem 1.4rem;border-radius:999px;font-weight:800;transition:transform .2s}
+.head-btn:hover{transform:translateY(-2px)}
+/* HERO — maroon arch */
+.hero{position:relative;background:radial-gradient(860px 520px at 84% 10%,rgba(212,164,55,.28),transparent 60%),radial-gradient(680px 440px at 6% 100%,rgba(164,19,60,.5),transparent 62%),linear-gradient(165deg,var(--maroon),var(--deep));color:#fff;overflow:hidden;padding:3.8rem 5vw 4.6rem}
+.petal{position:absolute;animation:petalFall linear infinite;pointer-events:none;opacity:.9}
+@keyframes petalFall{0%{transform:translateY(-40px) rotate(0);opacity:0}12%{opacity:.95}100%{transform:translateY(620px) rotate(320deg);opacity:0}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:2.4rem;align-items:center;z-index:2}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.76rem;color:var(--gold-l);font-weight:800}
+.hero h1{font-size:clamp(2.7rem,6vw,4.7rem);line-height:1.06;margin:.7rem 0 1rem}
+.hero h1 em{color:var(--gold-l)}
+.hero p{font-size:1.1rem;line-height:1.78;color:#f0d9de;max-width:31rem}
+.hero-cta{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.8rem}
+.btn{display:inline-block;padding:.98rem 2rem;border-radius:999px;font-weight:800;font-size:1rem;border:2.5px solid var(--gold);cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s}
+.btn-gold{background:linear-gradient(120deg,var(--gold),#b8860b);color:#3a2700;box-shadow:0 12px 28px rgba(212,164,55,.45)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn:hover{transform:translateY(-3px)}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.7rem}
+.chip{border:1.5px solid rgba(242,212,146,.7);color:var(--gold-l);padding:.48rem 1rem;border-radius:999px;font-size:.88rem;font-weight:700;animation:floaty 3.6s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:.6s}.chip:nth-child(3){animation-delay:1.2s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.arch-stage{display:grid;place-items:center}
+.arch{position:relative;width:min(420px,88vw);aspect-ratio:.8;border-radius:999px 999px 26px 26px;background:linear-gradient(175deg,#7d1430,#4a0a1c 70%);border:3px solid var(--gold);box-shadow:0 36px 64px rgba(0,0,0,.5),inset 0 0 0 12px rgba(212,164,55,.18);overflow:hidden;display:grid;place-items:center}
+.arch svg{width:88%;height:auto}
+.rings{animation:bob 4.4s ease-in-out infinite;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.spark{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
+.arch-label{position:absolute;bottom:1.25rem;left:50%;transform:translateX(-50%);background:rgba(253,246,236,.96);color:var(--maroon);padding:.55rem 1.3rem;border-radius:999px;font-weight:800;white-space:nowrap;box-shadow:0 12px 24px rgba(0,0,0,.35)}
+/* marquee */
+.marquee{background:var(--gold);color:#4a3200;overflow:hidden;padding:.7rem 0}
+.marquee-track{display:flex;gap:2.8rem;white-space:nowrap;width:max-content;animation:scrollX 26s linear infinite;letter-spacing:.18em;text-transform:uppercase;font-size:.82rem;font-weight:800}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+section{padding:4.4rem 5vw}
+.sec-head{max-width:43rem;margin-bottom:2rem}
+.sec-head .eyebrow{color:var(--rose)}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.1rem);color:var(--maroon);margin:.45rem 0 .55rem}
+.sec-head p{color:#7a4a55;line-height:1.72;font-size:1.04rem}
+/* events */
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem}
+.event{border-radius:999px 999px 26px 26px;padding:2.6rem 1.7rem 1.9rem;text-align:center;color:#fff;cursor:pointer;transition:transform .3s,box-shadow .3s;border:3px solid transparent;position:relative;overflow:hidden}
+.event:hover{transform:translateY(-10px);box-shadow:0 28px 50px rgba(56,8,26,.35)}
+.event.selected{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,164,55,.45),0 26px 46px rgba(56,8,26,.35)}
+.event .ic{font-size:3.2rem;display:block;margin-bottom:.8rem}
+.event h3{font-size:1.65rem;margin-bottom:.5rem}
+.event p{line-height:1.62;font-size:.95rem;opacity:.92}
+.event .pr{margin-top:1.1rem;font-size:1.4rem;font-weight:900;color:var(--gold-l)}
+.event .pr small{font-size:.82rem;font-weight:600}
+.event .pick{position:absolute;top:1.1rem;right:1.1rem;background:var(--gold);color:#3a2700;font-weight:800;font-size:.76rem;padding:.35rem .85rem;border-radius:999px;display:none}
+.event.selected .pick{display:block}
+/* BUILDER */
+.builder{display:grid;grid-template-columns:1fr 410px;gap:2.2rem;align-items:start}
+.panel{background:#fff;border:2px solid #f0dfC8;border-radius:28px;padding:2rem;box-shadow:0 22px 46px rgba(92,14,30,.10)}
+.panel h3{color:var(--maroon);font-size:1.4rem;margin-bottom:.3rem}
+.panel .sub{color:#7a4a55;line-height:1.65;margin-bottom:1.3rem}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.svc{display:flex;gap:.85rem;align-items:flex-start;background:var(--cream);border:2.5px solid #f0dfC8;border-radius:18px;padding:1.05rem;cursor:pointer;text-align:left;font-family:inherit;transition:all .2s;min-height:86px;color:#40222a}
+.svc:hover{transform:translateY(-3px);border-color:var(--gold)}
+.svc.on{border-color:var(--rose);background:#fdf0f3;box-shadow:0 12px 26px rgba(164,19,60,.16)}
+.svc .box{flex:none;width:30px;height:30px;border-radius:9px;border:2.5px solid var(--rose);display:grid;place-items:center;font-weight:900;color:#fff;background:transparent;transition:background .18s}
+.svc.on .box{background:var(--rose)}
+.svc b{display:block;font-size:1rem;color:var(--maroon)}
+.svc small{color:#7a4a55;line-height:1.45;display:block;margin-top:.15rem}
+.svc .price{font-weight:800;color:var(--rose);white-space:nowrap}
+.guests{margin-top:1.9rem}
+.guests label{font-weight:800;color:var(--maroon);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.guests output{color:var(--rose);font-size:1.15rem}
+input[type=range]{width:100%;accent-color:var(--rose);height:40px;cursor:pointer}
+.guest-pills{display:flex;gap:.5rem;flex-wrap:wrap}
+.gpill{padding:.58rem 1.15rem;border-radius:999px;border:2px solid #f0dfC8;background:#fff;font-family:inherit;font-weight:700;cursor:pointer;transition:all .16s;min-height:46px;color:#40222a}
+.gpill:hover{transform:translateY(-2px);border-color:var(--gold)}
+.gpill.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+/* form + slip */
+.order-wrap{display:grid;grid-template-columns:1fr 410px;gap:2.2rem;align-items:start;margin-top:2.2rem}
+form.panel label{display:block;font-weight:700;color:var(--maroon);margin:1.05rem 0 .4rem}
+form.panel input,form.panel select,form.panel textarea{width:100%;padding:.88rem 1rem;border-radius:13px;border:2px solid #f0dfC8;background:var(--cream);font-family:inherit;font-size:1rem;color:#40222a}
+form.panel input:focus,form.panel select:focus,form.panel textarea:focus{outline:2.5px solid var(--gold)}
+.slip{background:linear-gradient(170deg,var(--maroon),var(--deep));color:#f7e3e8;border:2px solid var(--gold);border-radius:28px;padding:1.9rem;position:sticky;top:96px;box-shadow:0 30px 56px rgba(56,8,26,.45)}
+.slip h3{text-align:center;font-size:1.5rem;border-bottom:2px dashed rgba(242,212,146,.55);padding-bottom:.9rem;margin-bottom:1rem;color:var(--gold-l)}
+.slip .row{display:flex;justify-content:space-between;gap:1rem;padding:.44rem 0;font-size:.98rem}
+.slip .total{border-top:2px dashed rgba(242,212,146,.55);margin-top:.85rem;padding-top:.95rem;font-size:1.5rem;font-weight:900;color:var(--gold-l)}
+.slip .pay{font-size:.86rem;color:#d9a9b8;margin-top:.8rem;line-height:1.65}
+.wa-btn{width:100%;margin-top:1.15rem;background:#1faa55;color:#fff;border:none;padding:1.05rem;border-radius:15px;font-family:inherit;font-size:1.04rem;font-weight:800;cursor:pointer;transition:transform .2s}
+.wa-btn:hover{transform:scale(1.02)}
+footer{padding:2.3rem 5vw;background:var(--deep);color:#d9a9b8;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.93rem}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .72s ease,transform .72s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:940px){
+nav{display:none}
+.hero-grid,.builder,.order-wrap{grid-template-columns:1fr}
+.services{grid-template-columns:1fr}
+.slip{position:static}
+section{padding:3.2rem 5vw}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="sample">SAMPLE WEBSITE — Packages aur qeematein sample hain, asal estimate booking par confirm hoga.</div>
+<header>
+  <a class="logo" href="#">Shadi <span>Wedding Planner</span> 💍</a>
+  <nav><a href="#events">Events</a><a href="#builder">Package Builder</a><a href="#order">Booking</a></nav>
+  <a class="head-btn" href="#builder">Package Banayein</a>
+</header>
+
+<div class="hero" id="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Mehndi • Baraat • Walima</div>
+      <h1>Aapki Shadi,<br><em>Hamari Zimmedari</em></h1>
+      <p>Sajawat se khane tak, photo se music tak — sab kuch ek hi jagah. Apna package khud banayein, mehmanon ke hisab se estimate live dekhein, aur be-fikar ho kar khushiyan manayein.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#builder">💍 Package Khud Banayein</a>
+        <a class="btn btn-ghost" href="#events">Events Dekhein</a>
+      </div>
+      <div class="chips"><span class="chip">🌸 Mehndi Sajawat</span><span class="chip">🍽️ Catering</span><span class="chip">📸 Photo + Video</span></div>
+    </div>
+    <div class="arch-stage">
+      <div class="arch">
+        <svg viewBox="0 0 360 380" role="img" aria-label="Shadi ki angoothiyan">
+          <g class="spark" fill="#f2d492">
+            <path d="M52 70 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5Z"/>
+            <path d="M306 96 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4Z"/>
+            <path d="M292 262 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4Z"/>
+          </g>
+          <g class="rings">
+            <circle cx="146" cy="216" r="86" fill="none" stroke="#d4a437" stroke-width="17"/>
+            <circle cx="222" cy="216" r="86" fill="none" stroke="#f2d492" stroke-width="17"/>
+            <path d="M184 62 l30 38 -30 40 -30 -40Z" fill="#bfe9f7" stroke="#fff" stroke-width="4"/>
+            <path d="M154 100 h60 M184 62 v78" stroke="#fff" stroke-width="3.5"/>
+          </g>
+          <g fill="#e58bab">
+            <circle cx="66" cy="322" r="15"/><circle cx="104" cy="338" r="12"/>
+            <circle cx="262" cy="338" r="12"/><circle cx="300" cy="320" r="15"/>
+          </g>
+          <g fill="#7d9c68"><ellipse cx="84" cy="344" rx="17" ry="8"/><ellipse cx="282" cy="344" rx="17" ry="8"/></g>
+        </svg>
+        <div class="arch-label" id="heroLabel">Package Rs 1,50,000 se shuru</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<section id="events">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Events</div>
+    <h2>Konsa Event Plan Karna Hai?</h2>
+    <p>Event par click karein — woh package builder mein shamil ho jayega. Ek se zyada events bhi chun sakte hain. Qeematein sample hain.</p>
+  </div>
+  <div class="events" id="eventGrid"></div>
+</section>
+
+<section id="builder" style="background:#f9ecdc">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Package Builder</div>
+    <h2>Apna Package Khud Banayein</h2>
+    <p>Jo services chahiyein un par tick lagayein, mehmanon ki tadaad set karein — khane ka kharcha fi mehman ke hisab se khud jud jayega.</p>
+  </div>
+  <div class="builder">
+    <div class="panel reveal">
+      <h3>Services Chunein</h3>
+      <p class="sub">Har service ki qeemat saath likhi hai. Catering mehmanon ke hisab se lagti hai.</p>
+      <div class="services" id="serviceGrid"></div>
+      <div class="guests">
+        <label for="guestRange">Mehmanon Ki Tadaad <output id="guestOut">300 mehman</output></label>
+        <input type="range" id="guestRange" min="50" max="1500" step="50" value="300">
+        <div class="guest-pills" id="guestPills"></div>
+      </div>
+    </div>
+    <div class="slip reveal">
+      <h3>💍 Package Estimate</h3>
+      <div id="slipRows"></div>
+      <div class="row total"><span>Andazan Kul</span><span id="slipTotal">Rs 0</span></div>
+      <p class="pay">💵 Cash &nbsp;•&nbsp; 📱 JazzCash &nbsp;•&nbsp; 📱 Easypaisa<br>Advance booking par, baqi event ke din. Asal estimate jagah aur menu dekh kar confirm hoga. Sample qeematein.</p>
+      <button class="wa-btn" id="waBtn">💬 WhatsApp Par Booking Bhejein</button>
+    </div>
+  </div>
+
+  <div class="order-wrap" id="order">
+    <form class="panel reveal">
+      <h3>Booking Tafseel</h3>
+      <label for="fName">Aapka Naam *</label>
+      <input id="fName" required placeholder="Misal: Muhammad Imran" autocomplete="name">
+      <label for="fPhone">Mobile Number *</label>
+      <input id="fPhone" required placeholder="03xx xxxxxxx" inputmode="tel" autocomplete="tel">
+      <label for="fDate">Shadi Ki Tareekh</label>
+      <input type="date" id="fDate">
+      <label for="fCity">Sheher / Venue</label>
+      <input id="fCity" placeholder="Misal: Lahore — marriage hall / ghar">
+      <label for="fPay">Payment Tareeqa</label>
+      <select id="fPay"><option>Cash</option><option>JazzCash</option><option>Easypaisa</option></select>
+    </form>
+    <div class="panel reveal">
+      <h3>Booking Ka Tareeqa</h3>
+      <p class="sub" style="margin-top:.6rem">
+        1️⃣ Event aur services chunein, mehman set karein.<br><br>
+        2️⃣ Naam aur number likh kar WhatsApp par estimate bhejein.<br><br>
+        3️⃣ Hum call karke menu, sajawat aur jagah confirm karenge.<br><br>
+        4️⃣ Advance ke baad tareekh pakki — phir sirf khushiyan! 🎉
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>💍 <b id="footName">Shadi Wedding Planner</b> — Sample website</span>
+  <span>Booking: <a href="https://wa.me/923058545286" target="_blank" rel="noopener">0305 8545286</a></span>
+</footer>
+
+<script>
+/* ================= CLIENT SETTINGS / CONFIG =================
+   Sirf yahan se badlein: business naam, WhatsApp number,
+   events, services aur qeematein. Catering fi mehman hai.     */
+const CONFIG = {
+  businessName: "Shadi Wedding Planner",
+  whatsapp: "923058545286",
+  cateringPerGuest: 1450,
+  events: [
+    { name:"Mehndi", icon:"🌿", base:150000, bg:"linear-gradient(170deg,#2e7d4f,#17452c)", desc:"Rang birangi sajawat, dholki, mehndi artists aur khana." },
+    { name:"Baraat", icon:"👑", base:280000, bg:"linear-gradient(170deg,#a4133c,#5c0e1e)", desc:"Stage sajawat, baraat entry, catering aur photo-video." },
+    { name:"Walima", icon:"✨", base:240000, bg:"linear-gradient(170deg,#8a6d1f,#4a3808)", desc:"Shandaar stage, behtareen khana aur mehmaan nawazi." },
+    { name:"Mayoon / Dholki", icon:"💛", base:90000, bg:"linear-gradient(170deg,#d99a16,#8a5c06)", desc:"Peeli sajawat, genday ke phool aur ghar ki ronaq." }
+  ],
+  services: [
+    { id:"catering", name:"Catering (Khana)", desc:"Biryani, qorma, BBQ, mithaas — fi mehman hisab.", perGuest:true },
+    { id:"decor",    name:"Stage + Sajawat",  desc:"Phool, lights aur theme ke hisab se stage.", price:85000 },
+    { id:"photo",    name:"Photo + Video",    desc:"Poora event cover, album aur highlight video.", price:65000 },
+    { id:"makeup",   name:"Bridal Makeup",    desc:"Dulhan ka makeup, hair aur mehndi shamil.", price:55000 },
+    { id:"music",    name:"DJ + Sound System",desc:"Mehndi/baraat ke liye music aur lights.", price:35000 },
+    { id:"car",      name:"Dulhan Car Sajawat",desc:"Phoolon se saji gaari, driver ke saath.", price:25000 },
+    { id:"mehndi",   name:"Mehndi Artists",   desc:"Mehmanon ke liye mehndi lagane wali team.", price:20000 },
+    { id:"entry",    name:"Baraat Entry Show",desc:"Dhol, aatishbazi aur khaas entry andaaz.", price:40000 }
+  ]
+};
+/* =================== CONFIG KHATAM =================== */
+
+const rs = n => "Rs " + n.toLocaleString("en-PK");
+const state = {
+  events: new Set([1]),            /* Baraat pehle se chuna hua */
+  services: new Set(["catering","decor"]),
+  guests: 300
+};
+
+document.getElementById("footName").textContent = CONFIG.businessName;
+document.getElementById("heroLabel").textContent =
+  "Package " + rs(Math.min(...CONFIG.events.map(e=>e.base))) + " se shuru";
+
+/* girte gulab ke phool */
+const hero = document.getElementById("hero");
+for(let i=0;i<18;i++){
+  const p = document.createElement("span");
+  p.className = "petal";
+  p.textContent = i%3 ? "🌸" : "🌹";
+  p.style.left = (i*57)%96 + "%";
+  p.style.top = "-30px";
+  p.style.fontSize = (0.9 + (i%4)*0.35) + "rem";
+  p.style.animationDuration = (7 + (i%5)*1.6) + "s";
+  p.style.animationDelay = (i%9)*0.9 + "s";
+  hero.appendChild(p);
+}
+
+/* marquee */
+const words = ["Mehndi","Baraat","Walima","Catering","Stage Sajawat","Photo Video","Bridal Makeup"];
+document.getElementById("marqueeTrack").innerHTML =
+  [...words,...words].map(w=>`<span>💍 ${w}</span>`).join("");
+
+/* events */
+function renderEvents(){
+  document.getElementById("eventGrid").innerHTML = CONFIG.events.map((e,i)=>`
+    <article class="event ${state.events.has(i)?'selected':''}" data-i="${i}" tabindex="0" role="button"
+      aria-label="${e.name} chunein" style="background:${e.bg}">
+      <span class="pick">✓ Shamil</span>
+      <span class="ic">${e.icon}</span>
+      <h3>${e.name}</h3><p>${e.desc}</p>
+      <div class="pr">${rs(e.base)} <small>se shuru</small></div>
+    </article>`).join("");
+  document.querySelectorAll("#eventGrid .event").forEach(card=>{
+    const toggle = ()=>{
+      const i = +card.dataset.i;
+      state.events.has(i) ? state.events.delete(i) : state.events.add(i);
+      renderEvents(); update();
+    };
+    card.addEventListener("click", toggle);
+    card.addEventListener("keydown", e=>{ if(e.key==="Enter") toggle(); });
+  });
+}
+
+/* services */
+function renderServices(){
+  document.getElementById("serviceGrid").innerHTML = CONFIG.services.map(s=>`
+    <button type="button" class="svc ${state.services.has(s.id)?'on':''}" data-id="${s.id}">
+      <span class="box">${state.services.has(s.id)?"✓":""}</span>
+      <span style="flex:1"><b>${s.name}</b><small>${s.desc}</small></span>
+      <span class="price">${s.perGuest ? rs(CONFIG.cateringPerGuest)+"/mehman" : rs(s.price)}</span>
+    </button>`).join("");
+  document.querySelectorAll("#serviceGrid .svc").forEach(b=>b.addEventListener("click",()=>{
+    const id = b.dataset.id;
+    state.services.has(id) ? state.services.delete(id) : state.services.add(id);
+    renderServices(); update();
+  }));
+}
+
+/* guests */
+const range = document.getElementById("guestRange");
+range.addEventListener("input", ()=>{ state.guests = +range.value; update(); });
+const guestOptions = [100,200,300,500,800,1000];
+document.getElementById("guestPills").innerHTML = guestOptions.map(g=>
+  `<button type="button" class="gpill" data-g="${g}">${g} Mehman</button>`).join("");
+document.querySelectorAll("#guestPills .gpill").forEach(b=>b.addEventListener("click",()=>{
+  state.guests = +b.dataset.g; range.value = state.guests; update();
+}));
+
+function estimate(){
+  let total = 0; const rows = [];
+  [...state.events].sort().forEach(i=>{
+    rows.push([CONFIG.events[i].icon + " " + CONFIG.events[i].name, rs(CONFIG.events[i].base)]);
+    total += CONFIG.events[i].base;
+  });
+  CONFIG.services.filter(s=>state.services.has(s.id)).forEach(s=>{
+    if(s.perGuest){
+      const amt = CONFIG.cateringPerGuest * state.guests;
+      rows.push(["🍽️ Catering (" + state.guests + " × " + rs(CONFIG.cateringPerGuest) + ")", rs(amt)]);
+      total += amt;
+    } else {
+      rows.push(["• " + s.name, rs(s.price)]);
+      total += s.price;
+    }
+  });
+  return { rows, total };
+}
+function update(){
+  document.getElementById("guestOut").textContent = state.guests + " mehman";
+  document.querySelectorAll("#guestPills .gpill").forEach(b=>
+    b.classList.toggle("on", +b.dataset.g === state.guests));
+  const { rows, total } = estimate();
+  state.total = total;
+  document.getElementById("slipRows").innerHTML = rows.length
+    ? rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")
+      + `<div class="row"><span>Mehman</span><b>${state.guests}</b></div>`
+    : `<div class="row"><span>Event ya service chunein 💍</span></div>`;
+  document.getElementById("slipTotal").textContent = rs(total);
+}
+
+/* reveal */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* WhatsApp */
+document.getElementById("waBtn").addEventListener("click",()=>{
+  const name = document.getElementById("fName").value.trim();
+  const phone = document.getElementById("fPhone").value.trim();
+  if(!state.events.size && !state.services.size){
+    alert("Pehle koi event ya service chunein."); return;
+  }
+  if(!name || !phone){
+    alert("Meherbani karke neeche booking tafseel mein naam aur mobile number lazmi likhein.");
+    document.getElementById("order").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  const { rows, total } = estimate();
+  const lines = ["Assalam-o-Alaikum! " + CONFIG.businessName + " se shadi booking:", ""];
+  rows.forEach(r=>lines.push("• " + r[0] + " — " + r[1]));
+  lines.push("👥 Mehman: " + state.guests, "", "💰 Andazan Kul Estimate: " + rs(total));
+  const date = document.getElementById("fDate").value;
+  if(date) lines.push("📅 Shadi Ki Tareekh: " + date);
+  const city = document.getElementById("fCity").value.trim();
+  if(city) lines.push("📍 Sheher/Venue: " + city);
+  lines.push("Payment: " + document.getElementById("fPay").value,
+    "", "Naam: " + name, "Mobile: " + phone);
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+});
+
+renderEvents(); renderServices(); update();
+</script>
+</body>
+</html>
